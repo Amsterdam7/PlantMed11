@@ -1,0 +1,94 @@
+@model PlantMed.Models.Category
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<style>
+    .category-delete-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .category-delete-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .category-delete-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin-bottom: 18px;
+        letter-spacing: -0.02em;
+    }
+
+    .warning-box {
+        background: rgba(255, 107, 125, 0.08);
+        color: #ff9aa8;
+        border: 1px solid rgba(255, 107, 125, 0.24);
+        border-radius: 18px;
+        padding: 16px 18px;
+        margin-bottom: 18px;
+        font-weight: 600;
+    }
+
+    .delete-name {
+        color: #f4f7fb;
+        font-size: 1.15rem;
+        margin-bottom: 20px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-plant-delete {
+        min-width: 96px;
+        height: 42px;
+        background: transparent;
+        color: #ff6b7d;
+        border: 1px solid rgba(255, 107, 125, 0.45);
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+    }
+
+    .btn-plant-edit {
+        min-width: 90px;
+        height: 42px;
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<div class="category-delete-wrap">
+    <div class="category-delete-card">
+        <h1 class="category-delete-title">Delete Category</h1>
+
+        <div class="warning-box">
+            Are you sure you want to delete this category?
+        </div>
+
+        <div class="delete-name">
+            <strong>@Model.Name</strong>
+        </div>
+
+        <form asp-action="Delete" method="post" class="form-actions">
+            <input asp-for="Id" type="hidden" />
+            <button class="btn-plant-delete" type="submit">Delete</button>
+            <a asp-action="Index" class="btn-plant-edit">Cancel</a>
+        </form>
+    </div>
+</div>

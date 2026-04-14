@@ -1,0 +1,12 @@
+@model PlantMed.Models.Article
+@{
+    ViewData["Title"] = "Article Details";
+}
+<div class="glass-panel p-4">
+    <span class="badge bg-info-subtle text-info-emphasis mb-2">@Model.ArticleType</span>
+    <h2>@Model.Title</h2>
+    <p class="text-secondary">By @Model.Author • @Model.PublishedAt.ToLocalTime().ToString("MMM dd, yyyy")</p>
+    <div class="mt-3">
+        @Model.Content
+    </div>
+</div>

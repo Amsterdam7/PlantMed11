@@ -1,0 +1,112 @@
+﻿@model PlantMed.Models.ViewModels.LoginViewModel
+@inject IWebHostEnvironment Env
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <span>🌿</span>
+                </div>
+                <div>
+                    <h1>PlantMed</h1>
+                    <p>Smart access for herbal healthcare</p>
+                </div>
+            </div>
+
+            <h2 class="auth-heading text-balance">
+                Fresh, modern, and <span>healing-inspired</span> access.
+            </h2>
+
+            <p class="auth-description">
+                Access your dashboard, records, and medicinal plant resources
+                through a cleaner and more secure digital experience.
+            </p>
+
+            <div class="auth-feature-grid">
+                <div class="auth-feature-card">
+                    <h5>Clean UI</h5>
+                    <p>Designed with calm spacing, strong readability, and balanced visual hierarchy.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>Trusted Access</h5>
+                    <p>Secure sign in for admins and users with protected dashboard access.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>Plant-Based Brand</h5>
+                    <p>A wellness-inspired interface built around clarity and herbal knowledge.</p>
+                </div>
+            </div>
+
+            <div class="auth-decor">
+                <div class="auth-decor-circle"></div>
+                <div class="auth-decor-leaf"></div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-form-inner">
+                    <div class="auth-mini-heading">Welcome back</div>
+
+                    <h2 class="auth-form-title">Sign in to PlantMed</h2>
+                    <p class="auth-form-text">
+                        Access your dashboard, records, and medicinal plant resources in one secure place.
+                    </p>
+
+                    <form asp-action="Login" method="post" class="mt-4" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="auth-validation-summary mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="auth-label">Email address</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control auth-input" placeholder="Enter your email" autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="auth-label">Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input asp-for="Password" class="form-control auth-input" placeholder="Enter your password" autocomplete="current-password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="auth-form-row">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label auth-check-label"></label>
+                            </div>
+                            <a asp-controller="Account" asp-action="ForgotPassword" class="auth-link">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn auth-btn-primary w-100 mt-3">
+                            Login
+                        </button>
+
+                        <a asp-controller="Home" asp-action="Index" class="btn auth-btn-secondary w-100 mt-3">
+                            Continue as Guest
+                        </a>
+                    </form>
+
+                    <div class="auth-bottom-text mt-4">
+                        Don't have an account yet?
+                        <a asp-action="Register" class="auth-link fw-semibold">Create account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

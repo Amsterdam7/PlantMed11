@@ -1,0 +1,516 @@
+﻿@model PlantMed.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    /* Use the same font stack the sidebar already loads — no extra import needed */
+    :root {
+        --teal: #20c997;
+        --teal-light: #7cf3d0;
+        --teal-glow: rgba(32,201,151,0.25);
+        --bg-card: rgba(10, 28, 26, 0.72);
+        --text: #eaf4ff;
+        --text-muted: rgba(234,244,255,0.5);
+        --grid: rgba(255,255,255,0.06);
+        --border: rgba(32,201,151,0.18);
+    }
+
+    /* Inherit whatever font the sidebar uses — keeps everything consistent */
+    .dashboard-admin-wrap,
+    .dashboard-admin-wrap * {
+        font-family: inherit;
+    }
+
+    /* ── metric cards ── */
+    .dashboard-metric-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        position: relative;
+        overflow: hidden;
+        transition: transform .3s ease, box-shadow .3s ease;
+        backdrop-filter: blur(12px);
+    }
+
+        .dashboard-metric-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--teal-glow) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+
+        .dashboard-metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px var(--teal-glow);
+        }
+
+            .dashboard-metric-card:hover::before {
+                opacity: 1;
+            }
+
+    .dashboard-metric-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--teal), var(--teal-light));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        color: #0a1c1a;
+        flex-shrink: 0;
+        box-shadow: 0 0 18px var(--teal-glow);
+    }
+
+    .dashboard-metric-card h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--teal-light);
+        line-height: 1;
+    }
+
+    .dashboard-metric-card p {
+        color: var(--text-muted);
+        font-size: .85rem;
+        letter-spacing: .04em;
+    }
+
+    /* ── chart cards ── */
+    .dashboard-chart-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.5rem 1.75rem;
+        backdrop-filter: blur(14px);
+        position: relative;
+        overflow: hidden;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+        .dashboard-chart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 36px var(--teal-glow);
+        }
+
+        .dashboard-chart-card::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+    .dashboard-card-title {
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        letter-spacing: .1em;
+        margin-bottom: 1.25rem;
+        text-transform: uppercase;
+    }
+
+    /* ── animated progress ring for doughnut label ── */
+    .ring-center-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        pointer-events: none;
+    }
+
+    .ring-wrap {
+        position: relative;
+    }
+
+    
+
+    
+
+    
+
+    
+
+    /* ── count-up animation helper ── */
+    .counter {
+        transition: all .3s;
+    }
+
+    /* ── header ── */
+    .dashboard-admin-header {
+        border-radius: 18px;
+        padding: 1.75rem 2rem;
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+    }
+
+    .dashboard-admin-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -.01em;
+    }
+
+    .dashboard-admin-subtitle {
+        color: var(--text-muted);
+        font-size: .875rem;
+    }
+
+    /* ── chart canvas wrapper ── */
+    .chart-container {
+        position: relative;
+    }
+
+    /* ── tooltip override ── */
+    canvas {
+        display: block;
+    }
+</style>
+
+<div class="dashboard-admin-wrap">
+    <div class="dashboard-admin-header glass-panel">
+        <div>
+            <h1 class="dashboard-admin-title">Dashboard</h1>
+            <p class="dashboard-admin-subtitle mb-0">Welcome to PlantMed's Management System.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-metric-card">
+                <div class="dashboard-metric-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div>
+                    <h3 class="counter mb-1" data-target="@Model.TotalPlants">0</h3>
+                    <p class="mb-0">Total Plants</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-metric-card">
+                <div class="dashboard-metric-icon"><i class="fa-solid fa-newspaper"></i></div>
+                <div>
+                    <h3 class="counter mb-1" data-target="@Model.TotalArticles">0</h3>
+                    <p class="mb-0">Total Articles</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-metric-card">
+                <div class="dashboard-metric-icon"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <h3 class="counter mb-1" data-target="@Model.TotalUsers">0</h3>
+                    <p class="mb-0">Total Users</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-metric-card">
+                <div class="dashboard-metric-icon"><i class="fa-solid fa-comments"></i></div>
+                <div>
+                    <h3 class="counter mb-1" data-target="@Model.TotalComments">0</h3>
+                    <p class="mb-0">Total Comments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <!-- Doughnut -->
+        <div class="col-lg-4">
+            <div class="dashboard-chart-card">
+                <h4 class="dashboard-card-title">Plant Status</h4>
+                <div class="ring-wrap chart-container">
+                    <canvas id="PlantStatusChart" height="240"></canvas>
+                    <div class="ring-center-label" id="ringLabel">
+                        <span style="font-size:1.6rem;font-weight:700;color:#7cf3d0;" id="ringPct">0%</span>
+                        <br><span style="font-size:.7rem;color:rgba(234,244,255,.5);letter-spacing:.07em;">PUBLISHED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar -->
+        <div class="col-lg-4">
+            <div class="dashboard-chart-card">
+                <h4 class="dashboard-card-title">Articles by Type</h4>
+                <div class="chart-container">
+                    <canvas id="articleTypeChart" height="240"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Line -->
+        <div class="col-lg-4">
+            <div class="dashboard-chart-card">
+                <h4 class="dashboard-card-title">Activity Overview</h4>
+                <div class="chart-container">
+                    <canvas id="activityChart" height="240"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        /* ─── shared palette ─── */
+        const TEXT   = "#eaf4ff";
+        const MUTED  = "rgba(234,244,255,0.45)";
+        const GRID   = "rgba(255,255,255,0.07)";
+        const TEAL   = "#20c997";
+        const LIGHT  = "#7cf3d0";
+
+        /* ─── easing helpers ─── */
+        const easeOutQuart = t => 1 - Math.pow(1-t, 4);
+        const easeOutBack  = t => { const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
+
+        /* ─── animated count-up ─── */
+        function animateCounter(el, target, duration = 1800) {
+            let start = null;
+            const step = ts => {
+                if (!start) start = ts;
+                const p = Math.min((ts - start) / duration, 1);
+                el.textContent = Math.round(easeOutQuart(p) * target);
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+        document.querySelectorAll('.counter').forEach(el =>
+            animateCounter(el, +el.dataset.target)
+        );
+
+        /* ─── custom animated-draw plugin ─── */
+        const animatedDraw = {
+            id: 'animatedDraw',
+            beforeDraw(chart) {
+                if (chart._animProg === undefined) chart._animProg = 0;
+            }
+        };
+
+        /* ─── 1. DOUGHNUT – spinning reveal + arc glow ─── */
+        const doughnutData = { pub: 9, draft: 3 };
+        const total = doughnutData.pub + doughnutData.draft;
+
+        // Animated ring-center label
+        (function animRingLabel() {
+            const el = document.getElementById('ringPct');
+            const target = Math.round((doughnutData.pub / total) * 100);
+            let start = null;
+            const step = ts => {
+                if (!start) start = ts;
+                const p = Math.min((ts - start) / 1600, 1);
+                el.textContent = Math.round(easeOutQuart(p) * target) + '%';
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        })();
+
+        // Glow plugin for doughnut
+        const doughnutGlow = {
+            id: 'doughnutGlow',
+            afterDatasetsDraw(chart) {
+                const ctx = chart.ctx;
+                chart.getDatasetMeta(0).data.forEach((arc, i) => {
+                    if (i === 0) {
+                        ctx.save();
+                        ctx.shadowColor = TEAL;
+                        ctx.shadowBlur  = 22;
+                        arc.draw(ctx);
+                        ctx.restore();
+                    }
+                });
+            }
+        };
+
+        new Chart(document.getElementById("PlantStatusChart"), {
+            type: "doughnut",
+            plugins: [doughnutGlow],
+            data: {
+                labels: ["Published", "Draft"],
+                datasets: [{
+                    data: [doughnutData.pub, doughnutData.draft],
+                    backgroundColor: [TEAL, "rgba(124,243,208,0.22)"],
+                    hoverBackgroundColor: [LIGHT, "rgba(124,243,208,0.38)"],
+                    borderWidth: 0,
+                    borderRadius: 8,
+                    spacing: 4
+                }]
+            },
+            options: {
+                cutout: "68%",
+                animation: {
+                    animateRotate: true,
+                    animateScale: false,
+                    duration: 1400,
+                    easing: "easeOutQuart"
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: TEXT, padding: 16, boxWidth: 12, borderRadius: 4 }
+                    },
+                    tooltip: {
+                        backgroundColor: "rgba(10,28,26,0.9)",
+                        titleColor: LIGHT,
+                        bodyColor: TEXT,
+                        borderColor: TEAL,
+                        borderWidth: 1
+                    }
+                }
+            }
+
+
+
+
+        });
+
+        /* ─── 2. BAR – staggered rise with shimmer gradient ─── */
+        const shimmerPlugin = {
+            id: 'shimmer',
+            afterDraw(chart) {
+                if (chart.config.type !== 'bar') return;
+                const ctx = chart.ctx;
+                const meta = chart.getDatasetMeta(0);
+                meta.data.forEach(bar => {
+                    const { x, y, width, height } = bar;
+                    const grad = ctx.createLinearGradient(x - width/2, 0, x + width/2, 0);
+                    grad.addColorStop(0,   'rgba(255,255,255,0)');
+                    grad.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+                    grad.addColorStop(1,   'rgba(255,255,255,0)');
+                    ctx.save();
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(x - width/2, y, width, height);
+                    ctx.restore();
+                });
+            }
+        };
+
+        new Chart(document.getElementById("articleTypeChart"), {
+            type: "bar",
+            plugins: [shimmerPlugin],
+            data: {
+                labels: ["News", "Guide", "Study"],
+                datasets: [{
+                    label: "Articles",
+                    data: [5, 6, 5],
+                    backgroundColor: ctx => {
+                        const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 220);
+                        g.addColorStop(0,   LIGHT);
+                        g.addColorStop(1,   TEAL);
+                        return g;
+                    },
+                    hoverBackgroundColor: LIGHT,
+                    borderRadius: 12,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                animation: {
+                    duration: 1200,
+                    easing: "easeOutBack",
+                    delay: ctx => ctx.dataIndex * 180
+                },
+                plugins: {
+                    legend: { labels: { color: TEXT } },
+                    tooltip: {
+                        backgroundColor: "rgba(10,28,26,0.9)",
+                        titleColor: LIGHT, bodyColor: TEXT,
+                        borderColor: TEAL, borderWidth: 1
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: MUTED }, grid: { color: GRID } },
+                    y: { ticks: { color: MUTED }, grid: { color: GRID }, beginAtZero: true }
+                }
+            }
+        });
+
+        /* ─── 3. LINE – animated draw + pulsing point + area gradient ─── */
+        const pulsingPointPlugin = {
+            id: 'pulsingPoint',
+            afterDraw(chart) {
+                if (chart.config.type !== 'line') return;
+                const ctx   = chart.ctx;
+                const meta  = chart.getDatasetMeta(0);
+                const last  = meta.data[meta.data.length - 1];
+                if (!last) return;
+                const { x, y } = last;
+                const now   = Date.now();
+                const scale = 1 + 0.5 * Math.abs(Math.sin(now / 500));
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x, y, 7 * scale, 0, Math.PI * 2);
+                ctx.fillStyle   = `rgba(32,201,151,${0.3 / scale})`;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fillStyle   = LIGHT;
+                ctx.shadowColor = LIGHT;
+                ctx.shadowBlur  = 10;
+                ctx.fill();
+                ctx.restore();
+                requestAnimationFrame(() => chart.draw());   // keep animating
+            }
+        };
+
+        const lineCanvas = document.getElementById("activityChart");
+        const lineCtx    = lineCanvas.getContext("2d");
+        const areaGrad   = lineCtx.createLinearGradient(0, 0, 0, 220);
+        areaGrad.addColorStop(0,   "rgba(124,243,208,0.28)");
+        areaGrad.addColorStop(1,   "rgba(124,243,208,0)");
+
+        new Chart(lineCanvas, {
+            type: "line",
+            plugins: [pulsingPointPlugin],
+            data: {
+                labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                datasets: [{
+                    label: "Activities",
+                    data: [2, 4, 3, 6, 5, 8, 4],
+                    borderColor: TEAL,
+                    borderWidth: 2.5,
+                    backgroundColor: areaGrad,
+                    fill: true,
+                    tension: .42,
+                    pointRadius: 0,         // hide default – pulsing plugin draws last
+                    pointHoverRadius: 5,
+                    pointHoverBackgroundColor: LIGHT
+                }]
+            },
+            options: {
+                animation: {
+                    duration: 1600,
+                    easing: "easeInOutQuart"
+                },
+                plugins: {
+                    legend: { labels: { color: TEXT } },
+                    tooltip: {
+                        backgroundColor: "rgba(10,28,26,0.9)",
+                        titleColor: LIGHT, bodyColor: TEXT,
+                        borderColor: TEAL, borderWidth: 1,
+                        callbacks: {
+                            labelPointStyle: () => ({ pointStyle: 'circle' })
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: MUTED }, grid: { color: GRID } },
+                    y: { ticks: { color: MUTED }, grid: { color: GRID }, beginAtZero: true }
+                }
+            }
+        });
+    </script>
+
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,368 @@
+@model IEnumerable<PlantMed.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<style>
+    .admin-users-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .admin-users-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .admin-users-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+    }
+
+    .admin-filter-input,
+    .admin-filter-select {
+        height: 56px;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.10);
+        background: rgba(255,255,255,0.06) !important;
+        color: #f4f7fb !important;
+        box-shadow: none !important;
+    }
+
+        .admin-filter-input::placeholder {
+            color: rgba(255,255,255,0.45);
+        }
+
+        .admin-filter-input:focus,
+        .admin-filter-select:focus {
+            border-color: rgba(37, 211, 102, 0.45);
+            box-shadow: 0 0 0 0.2rem rgba(37, 211, 102, 0.10) !important;
+            background: rgba(255,255,255,0.08) !important;
+            color: #fff !important;
+        }
+
+        .admin-filter-select option {
+            color: #111;
+        }
+
+    .btn-filter {
+        height: 56px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: none;
+        background: linear-gradient(135deg, #1bbf73, #2878ff);
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .btn-reset-dark {
+        height: 56px;
+        border-radius: 14px;
+        font-weight: 700;
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.28);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-reset-dark:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            border-color: rgba(255,255,255,0.38);
+        }
+
+    .admin-users-header {
+        display: grid;
+        grid-template-columns: 1.35fr 1.65fr .55fr .8fr 1.2fr;
+        gap: 18px;
+        padding: 0 16px 12px 16px;
+        margin-top: 10px;
+        color: #6fb6ff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .admin-user-row {
+        display: grid;
+        grid-template-columns: 1.35fr 1.65fr .55fr .8fr 1.2fr;
+        gap: 18px;
+        align-items: center;
+        background: rgba(58, 90, 140, 0.24);
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 18px;
+        padding: 18px 16px;
+        margin-bottom: 12px;
+    }
+
+        .admin-user-row div {
+            color: #f4f7fb;
+            font-size: 1.05rem;
+        }
+
+    .admin-role-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .admin-role-admin {
+        background: rgba(33, 211, 146, 0.14);
+        color: #72f0c0;
+        border: 1px solid rgba(33, 211, 146, 0.25);
+    }
+
+    .admin-role-user {
+        background: rgba(255,255,255,0.07);
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .admin-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    .btn-plant-details {
+        min-width: 78px;
+        height: 40px;
+        background: #24c67a;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-plant-details:hover {
+            background: #1fb86f;
+            color: #fff;
+        }
+
+    .btn-plant-edit {
+        min-width: 64px;
+        height: 40px;
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-plant-edit:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            border-color: rgba(255,255,255,0.38);
+        }
+
+    .btn-plant-delete {
+        min-width: 78px;
+        height: 40px;
+        background: transparent;
+        color: #ff6b7d;
+        border: 1px solid rgba(255, 107, 125, 0.45);
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-plant-delete:hover {
+            background: rgba(255, 107, 125, 0.08);
+            color: #ff8090;
+            border-color: rgba(255, 107, 125, 0.7);
+        }
+
+    .admin-empty {
+        background: rgba(58, 90, 140, 0.24);
+        border-radius: 18px;
+        padding: 24px 20px;
+        color: #dbe7ff;
+    }
+
+    .pagination {
+        margin-top: 22px;
+        gap: 8px;
+    }
+
+    .page-link {
+        border-radius: 12px !important;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.06);
+        color: #dbe7ff;
+        padding: 10px 16px;
+    }
+
+        .page-link:hover {
+            background: rgba(255,255,255,0.10);
+            color: #fff;
+        }
+
+    .page-item.active .page-link {
+        background: linear-gradient(135deg, #1bbf73, #2878ff);
+        border-color: transparent;
+        color: #fff;
+    }
+
+    @@media (max-width: 1200px) {
+        .admin-users-header,
+        .admin-user-row {
+            grid-template-columns: 1.2fr 1.45fr .7fr .85fr 1.15fr;
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .admin-users-title {
+            font-size: 2.3rem;
+        }
+
+        .admin-users-header {
+            display: none;
+        }
+
+        .admin-user-row {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+            .admin-user-row div::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.78rem;
+                color: #6fb6ff;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 4px;
+                font-weight: 700;
+            }
+
+        .admin-actions {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="admin-users-wrap">
+    <div class="admin-users-card">
+        <h1 class="admin-users-title">Manage Users</h1>
+
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-lg-5">
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control admin-filter-input"
+                       placeholder="Search by name or email" />
+            </div>
+
+            <div class="col-lg-3">
+                <select name="role" class="form-select admin-filter-select">
+                    <option value="">All Roles</option>
+                    <option value="Admin" selected="@(ViewBag.Role == "Admin")">Admin</option>
+                    <option value="User" selected="@(ViewBag.Role == "User")">User</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <button type="submit" class="btn btn-filter w-100">Filter</button>
+            </div>
+
+            <div class="col-lg-2">
+                <a asp-action="Index" class="btn btn-reset-dark w-100">Reset</a>
+            </div>
+        </form>
+
+        <div class="admin-users-header">
+            <div>Full Name</div>
+            <div>Email</div>
+            <div>Role</div>
+            <div>Created</div>
+            <div>Actions</div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var user in Model)
+            {
+                <div class="admin-user-row">
+                    <div data-label="Full Name">@user.FullName</div>
+                    <div data-label="Email">@user.Email</div>
+                    <div data-label="Role">
+                        <span class="admin-role-badge @(user.Role == "Admin" ? "admin-role-admin" : "admin-role-user")">
+                            @user.Role
+                        </span>
+                    </div>
+                    <div data-label="Created">@user.CreatedAt.ToString("MMM dd, yyyy")</div>
+                    <div data-label="Actions" class="admin-actions">
+                        <a asp-action="UserDetails" asp-route-id="@user.Id" class="btn-plant-details">Details</a>
+                        <a asp-action="EditUser" asp-route-id="@user.Id" class="btn-plant-edit">Edit</a>
+                        <a asp-action="DeleteUser" asp-route-id="@user.Id" class="btn-plant-delete">Delete</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="admin-empty">
+                No users found.
+            </div>
+        }
+
+        @if ((int)ViewBag.TotalPages > 1)
+        {
+            <nav>
+                <ul class="pagination">
+                    @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == (int)ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-search="@ViewBag.Search"
+                               asp-route-role="@ViewBag.Role">
+                                @i
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+</div>

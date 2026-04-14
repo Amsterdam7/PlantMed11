@@ -1,0 +1,8 @@
+@model IEnumerable<PlantMed.Models.ActivityLog>
+@{
+    ViewData["Title"] = "Activity History";
+}
+<div class="glass-panel p-4"><h1 class="section-title mb-3">Activity History</h1><div class="table-responsive"><table class="table futuristic-table align-middle"><thead><tr><th>Action</th><th>Description</th><th>Date</th></tr></thead><tbody>@foreach (var log in Model){
+<tr><td>@log.Action</td><td>@log.Description</td><td>@log.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt")</td></tr>
+}
+</tbody></table></div></div>

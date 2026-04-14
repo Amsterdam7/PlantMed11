@@ -1,0 +1,146 @@
+﻿@model PlantMed.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <span>🌿</span>
+                </div>
+                <div>
+                    <h1>PlantMed</h1>
+                    <p>Smart access for herbal healthcare</p>
+                </div>
+            </div>
+
+            <h2 class="auth-heading text-balance">
+                Join a <span>clean</span>, modern herbal knowledge platform.
+            </h2>
+
+            <p class="auth-description">
+                Register to explore medicinal plants, cultivation guidance, and a more
+                polished wellness-focused digital experience.
+            </p>
+
+            <div class="auth-feature-grid">
+                <div class="auth-feature-card">
+                    <h5>Easy Access</h5>
+                    <p>Create your account quickly and start exploring PlantMed resources.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>Modern Experience</h5>
+                    <p>Balanced spacing, clean forms, and strong readability across devices.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>Secure Registration</h5>
+                    <p>Passwords are hashed and protected using secure authentication practices.</p>
+                </div>
+            </div>
+
+            <div class="auth-decor">
+                <div class="auth-decor-circle"></div>
+                <div class="auth-decor-leaf"></div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-form-inner">
+                    <div class="auth-mini-heading">Create your account</div>
+
+                    <h2 class="auth-form-title">Register for PlantMed</h2>
+                    <p class="auth-form-text">
+                        Start your account and access your dashboard and medicinal plant resources.
+                    </p>
+
+                    <form asp-action="Register" method="post" class="mt-4" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="auth-validation-summary mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="auth-label">Full name</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-user"></i></span>
+                                <input asp-for="FullName" class="form-control auth-input" placeholder="Enter your full name" autocomplete="name" />
+                            </div>
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="auth-label">Email address</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control auth-input" placeholder="Enter your email" autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="auth-label">Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input asp-for="Password" class="form-control auth-input" placeholder="Enter your password" autocomplete="new-password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="auth-label">Confirm password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-check"></i></span>
+                                <input asp-for="ConfirmPassword" id="confirmPasswordInput" class="form-control auth-input" placeholder="Confirm your password" autocomplete="new-password" />
+                            </div>
+                            <div id="passwordMatchHint" class="auth-password-hint mt-2"></div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn auth-btn-primary w-100 mt-3">
+                            Register
+                        </button>
+                    </form>
+
+                    <div class="auth-bottom-text mt-4">
+                        Already have an account?
+                        <a asp-action="Login" class="auth-link fw-semibold">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const password = document.getElementById("Password");
+            const confirm = document.getElementById("confirmPasswordInput");
+            const hint = document.getElementById("passwordMatchHint");
+
+            function checkPasswordMatch() {
+                if (!password || !confirm || !hint) return;
+
+                if (!confirm.value) {
+                    hint.textContent = "";
+                    hint.className = "auth-password-hint mt-2";
+                    return;
+                }
+
+                if (password.value === confirm.value) {
+                    hint.textContent = "Passwords match.";
+                    hint.className = "auth-password-hint mt-2 success";
+                } else {
+                    hint.textContent = "Passwords do not match.";
+                    hint.className = "auth-password-hint mt-2 error";
+                }
+            }
+
+            password?.addEventListener("input", checkPasswordMatch);
+            confirm?.addEventListener("input", checkPasswordMatch);
+        });
+    </script>
+}

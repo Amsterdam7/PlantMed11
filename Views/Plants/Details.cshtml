@@ -1,0 +1,148 @@
+@model PlantMed.Models.Plant
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Plant Details";
+    var currentUserId = User.Identity?.IsAuthenticated ?? false
+        ? int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!)
+        : -1;
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="section-title mb-2">@Model.PlantName</h1>
+        <p class="text-info-emphasis fst-italic mb-0">@Model.ScientificName</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">
+                <i class="fa-solid fa-pen me-2"></i>Edit
+            </a>
+        }
+        <a asp-action="Index" class="btn btn-outline-light">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="glass-panel p-4 h-100">
+            @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="@Model.PlantName" class="plant-detail-image" />
+            }
+            else
+            {
+                <div class="plant-placeholder mx-auto">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+            }
+
+            <div class="mt-4">
+                <span class="badge @(Model.IsPublished ? "bg-success" : "bg-secondary")">
+                    @(Model.IsPublished ? "Published" : "Draft")
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="glass-panel p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5>Family</h5>
+                    <p>@Model.Family</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Created</h5>
+                    <p>@Model.CreatedAt.ToLocalTime().ToString("MMMM dd, yyyy")</p>
+                </div>
+
+                <div class="col-12">
+                    <h5>Description</h5>
+                    <p>@Model.Description</p>
+                </div>
+
+                <div class="col-12">
+                    <h5>Medicinal Uses</h5>
+                    <p>@Model.MedicinalUses</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Preparation Method</h5>
+                    <p>@Model.PreparationMethod</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Cultivation Tips</h5>
+                    <p>@Model.CultivationTips</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Harvesting Guide</h5>
+                    <p>@Model.HarvestingGuide</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Ethical Sourcing</h5>
+                    <p>@Model.EthicalSourcingInfo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <form asp-controller="Favorites" asp-action="Toggle" method="post" class="mb-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="plantId" value="@Model.Id" />
+        <button class="btn btn-outline-success" type="submit">Toggle Favorite</button>
+    </form>
+
+    <h4>Add Comment</h4>
+    <form asp-controller="Comments" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="plantId" value="@Model.Id" />
+        <div class="mb-3">
+            <textarea name="content" class="form-control" rows="3"
+                  placeholder="Write your comment..."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Post Comment</button>
+    </form>
+}
+
+@if (Model.Comments?.Any() ?? false)
+{
+    <hr />
+    <h4>Comments</h4>
+
+    @foreach (var comment in Model.Comments.OrderByDescending(c => c.CreatedAt))
+    {
+        <div class="border rounded p-2 mb-2">
+            <div>
+                <strong>@comment.User?.FullName</strong>
+                <small class="text-muted">@comment.CreatedAt.ToLocalTime()</small>
+            </div>
+            <div>@comment.Content</div>
+
+            @if (User.IsInRole("Admin") || comment.UserId == currentUserId)
+            {
+                <form asp-controller="Comments" asp-action="Delete"
+                      method="post" class="mt-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@comment.Id" />
+                    <button class="btn btn-sm btn-outline-danger" type="submit"
+                            onclick="return confirm('Delete this comment?')">
+                        Delete
+                    </button>
+                </form>
+            }
+        </div>
+    }
+}

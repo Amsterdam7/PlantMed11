@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <span>🌿</span>
+                </div>
+                <div>
+                    <h1>PlantMed</h1>
+                    <p>Medicinal Plant Knowledge Hub</p>
+                </div>
+            </div>
+
+            <h2 class="auth-heading text-balance">
+                You do not have permission to access this page.
+            </h2>
+
+            <p class="auth-description">
+                This area may require a signed-in account or administrator privileges.
+                Please return to the homepage or sign in with an authorized account.
+            </p>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-form-inner text-center">
+                    <div class="auth-mini-heading">Access denied</div>
+
+                    <h2 class="auth-form-title">Restricted Area</h2>
+                    <p class="auth-form-text">
+                        Your current account does not have permission to open this page.
+                    </p>
+
+                    <div class="mt-4 d-grid gap-3">
+                        <a asp-controller="Home" asp-action="Index" class="btn auth-btn-secondary w-100">
+                            Return to Home
+                        </a>
+                        <a asp-controller="Account" asp-action="Login" class="btn auth-btn-primary w-100">
+                            Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

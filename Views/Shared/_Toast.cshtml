@@ -1,0 +1,276 @@
+@{
+    var success = TempData["Success"]?.ToString();
+    var error = TempData["Error"]?.ToString();
+    var warning = TempData["Warning"]?.ToString();
+    var info = TempData["Info"]?.ToString();
+}
+
+@if (success != null || error != null || warning != null || info != null)
+{
+    <div id="toast-container" style="
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 320px;
+            max-width: 420px;
+        ">
+        @if (success != null)
+        {
+            <div class="pm-toast pm-toast-success" role="alert">
+                <div class="pm-toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="pm-toast-body">
+                    <div class="pm-toast-title">Success</div>
+                    <div class="pm-toast-msg">@success</div>
+                </div>
+                <button class="pm-toast-close" onclick="dismissToast(this)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="pm-toast-bar"></div>
+            </div>
+        }
+        @if (error != null)
+        {
+            <div class="pm-toast pm-toast-error" role="alert">
+                <div class="pm-toast-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                <div class="pm-toast-body">
+                    <div class="pm-toast-title">Error</div>
+                    <div class="pm-toast-msg">@error</div>
+                </div>
+                <button class="pm-toast-close" onclick="dismissToast(this)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="pm-toast-bar"></div>
+            </div>
+        }
+        @if (warning != null)
+        {
+            <div class="pm-toast pm-toast-warning" role="alert">
+                <div class="pm-toast-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="pm-toast-body">
+                    <div class="pm-toast-title">Warning</div>
+                    <div class="pm-toast-msg">@warning</div>
+                </div>
+                <button class="pm-toast-close" onclick="dismissToast(this)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="pm-toast-bar"></div>
+            </div>
+        }
+        @if (info != null)
+        {
+            <div class="pm-toast pm-toast-info" role="alert">
+                <div class="pm-toast-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <div class="pm-toast-body">
+                    <div class="pm-toast-title">Info</div>
+                    <div class="pm-toast-msg">@info</div>
+                </div>
+                <button class="pm-toast-close" onclick="dismissToast(this)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="pm-toast-bar"></div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    @@keyframes toastIn {
+        from {
+            opacity: 0;
+            transform: translateX(60px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes toastOut {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+            max-height: 100px;
+            margin-bottom: 0;
+        }
+
+        to {
+            opacity: 0;
+            transform: translateX(60px);
+            max-height: 0;
+            margin-bottom: -10px;
+        }
+    }
+
+    @@keyframes barShrink {
+        from {
+            width: 100%;
+        }
+
+        to {
+            width: 0%;
+        }
+    }
+
+    .pm-toast {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 16px 20px;
+        border-radius: 16px;
+        backdrop-filter: blur(14px);
+        border: 1px solid;
+        position: relative;
+        overflow: hidden;
+        animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+
+        .pm-toast.hiding {
+            animation: toastOut 0.3s ease forwards;
+        }
+
+    /* colours */
+    .pm-toast-success {
+        background: rgba(10, 36, 28, 0.92);
+        border-color: rgba(32, 201, 151, 0.35);
+    }
+
+    .pm-toast-error {
+        background: rgba(36, 10, 10, 0.92);
+        border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .pm-toast-warning {
+        background: rgba(36, 28, 10, 0.92);
+        border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .pm-toast-info {
+        background: rgba(10, 20, 36, 0.92);
+        border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    /* icon */
+    .pm-toast-icon {
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .pm-toast-success .pm-toast-icon {
+        color: #20c997;
+    }
+
+    .pm-toast-error .pm-toast-icon {
+        color: #f87171;
+    }
+
+    .pm-toast-warning .pm-toast-icon {
+        color: #fbbf24;
+    }
+
+    .pm-toast-info .pm-toast-icon {
+        color: #60a5fa;
+    }
+
+    /* body */
+    .pm-toast-body {
+        flex: 1;
+    }
+
+    .pm-toast-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .pm-toast-success .pm-toast-title {
+        color: #7cf3d0;
+    }
+
+    .pm-toast-error .pm-toast-title {
+        color: #fca5a5;
+    }
+
+    .pm-toast-warning .pm-toast-title {
+        color: #fde68a;
+    }
+
+    .pm-toast-info .pm-toast-title {
+        color: #93c5fd;
+    }
+
+    .pm-toast-msg {
+        font-size: 0.88rem;
+        color: rgba(234, 244, 255, 0.85);
+        line-height: 1.5;
+    }
+
+    /* close */
+    .pm-toast-close {
+        background: none;
+        border: none;
+        color: rgba(234,244,255,0.4);
+        font-size: 0.9rem;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+        transition: color 0.2s;
+        line-height: 1;
+    }
+
+        .pm-toast-close:hover {
+            color: rgba(234,244,255,0.9);
+        }
+
+    /* progress bar */
+    .pm-toast-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        border-radius: 0 0 16px 16px;
+        animation: barShrink 4s linear forwards;
+    }
+
+    .pm-toast-success .pm-toast-bar {
+        background: #20c997;
+    }
+
+    .pm-toast-error .pm-toast-bar {
+        background: #f87171;
+    }
+
+    .pm-toast-warning .pm-toast-bar {
+        background: #fbbf24;
+    }
+
+    .pm-toast-info .pm-toast-bar {
+        background: #60a5fa;
+    }
+</style>
+
+<script>
+    function dismissToast(btn) {
+        const toast = btn.closest('.pm-toast');
+        toast.classList.add('hiding');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    }
+
+    // Auto-dismiss after 4s
+    document.querySelectorAll('.pm-toast').forEach(toast => {
+        setTimeout(() => {
+            if (document.body.contains(toast)) {
+                toast.classList.add('hiding');
+                toast.addEventListener('animationend', () => toast.remove(), { once: true });
+            }
+        }, 4000);
+    });
+</script>

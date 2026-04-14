@@ -1,0 +1,176 @@
+@model PlantMed.Models.ApplicationUser
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<style>
+    .admin-page-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .admin-page-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .admin-page-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+    }
+
+    .admin-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .admin-info-item {
+        background: rgba(58, 90, 140, 0.24);
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 18px;
+        padding: 18px 20px;
+    }
+
+    .admin-info-label {
+        color: #6fb6ff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+    }
+
+    .admin-info-value {
+        color: #f4f7fb;
+        font-size: 1.08rem;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    .admin-role-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .admin-role-admin {
+        background: rgba(33, 211, 146, 0.14);
+        color: #72f0c0;
+        border: 1px solid rgba(33, 211, 146, 0.25);
+    }
+
+    .admin-role-user {
+        background: rgba(255,255,255,0.07);
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .admin-action-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+    }
+
+    .btn-plant-details {
+        background: #24c67a;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-plant-details:hover {
+            background: #1fb86f;
+            color: #fff;
+        }
+
+    .btn-plant-edit {
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-plant-edit:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            border-color: rgba(255,255,255,0.38);
+        }
+
+    @@media (max-width: 991.98px) {
+        .admin-page-title {
+            font-size: 2.3rem;
+        }
+
+        .admin-info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="admin-page-wrap">
+    <div class="admin-page-card">
+        <h1 class="admin-page-title">User Details</h1>
+
+        <div class="admin-info-grid">
+            <div class="admin-info-item">
+                <div class="admin-info-label">Full Name</div>
+                <div class="admin-info-value">@Model.FullName</div>
+            </div>
+
+            <div class="admin-info-item">
+                <div class="admin-info-label">Email</div>
+                <div class="admin-info-value">@Model.Email</div>
+            </div>
+
+            <div class="admin-info-item">
+                <div class="admin-info-label">Role</div>
+                <div class="admin-info-value">
+                    <span class="admin-role-badge @(Model.Role == "Admin" ? "admin-role-admin" : "admin-role-user")">
+                        @Model.Role
+                    </span>
+                </div>
+            </div>
+
+            <div class="admin-info-item">
+                <div class="admin-info-label">Created</div>
+                <div class="admin-info-value">@Model.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</div>
+            </div>
+
+            <div class="admin-info-item" style="grid-column: 1 / -1;">
+                <div class="admin-info-label">Profile Image</div>
+                <div class="admin-info-value">
+                    @(string.IsNullOrWhiteSpace(Model.ProfileImagePath) ? "None" : Model.ProfileImagePath)
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-action-bar">
+            <a asp-action="EditUser" asp-route-id="@Model.Id" class="btn-plant-edit">Edit</a>
+            <a asp-action="Index" class="btn-plant-details">Back</a>
+        </div>
+    </div>
+</div>

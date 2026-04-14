@@ -1,0 +1,96 @@
+﻿@model IEnumerable<PlantMed.Models.Article>
+@{
+    ViewData["Title"] = "Articles";
+}
+
+<style>
+    /* ── Search input ── */
+    .glass-input,
+    .glass-input.form-control {
+        color: #eaf4ff !important;
+        height: 48px !important;
+    }
+
+        .glass-input::placeholder {
+            color: rgba(234, 244, 255, 0.55) !important;
+            opacity: 1 !important;
+        }
+
+    /* ── Article card text ── */
+    .futuristic-card .article-title {
+        color: #eaf4ff !important;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .futuristic-card .article-author {
+        color: #aec1d6 !important;
+        font-size: 0.875rem;
+        margin-bottom: 14px;
+    }
+
+    /* ── Article type badge ── */
+    .badge-article-type {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+        background: rgba(31, 190, 143, 0.15);
+        color: #8af6d9;
+        border: 1px solid rgba(31, 190, 143, 0.3);
+    }
+
+    /* ── Read More button — ghost teal outline ── */
+    .btn-read-more {
+        background: transparent !important;
+        color: #1fbe8f !important;
+        border: 1px solid rgba(31, 190, 143, 0.45) !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-read-more:hover {
+            background: rgba(31, 190, 143, 0.1) !important;
+            border-color: #1fbe8f !important;
+            color: #8af6d9 !important;
+            transform: translateY(-1px) !important;
+        }
+</style>
+
+<div class="glass-panel mb-4 p-3">
+    <form method="get" class="row g-2 align-items-center">
+        <div class="col-md-10">
+            <input type="text" name="search"
+                   value="@Context.Request.Query["search"]"
+                   class="form-control glass-input"
+                   placeholder="Search articles..." />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-success" style="height:48px;">Search</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4">
+    @foreach (var article in Model)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="card futuristic-card h-100">
+                <div class="card-body">
+                    <span class="badge-article-type">@article.ArticleType</span>
+                    <h5 class="article-title">@article.Title</h5>
+                    <p class="article-author">@article.Author</p>
+                    <a asp-action="Details" asp-route-id="@article.Id" class="btn btn-read-more btn-sm">Read More</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

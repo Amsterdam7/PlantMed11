@@ -1,0 +1,24 @@
+@model PlantMed.Models.Plant
+@{
+    ViewData["Title"] = "Delete Plant";
+}
+
+<div class="glass-panel p-4">
+    <h1 class="section-title text-danger mb-3">Delete Plant</h1>
+    <p class="text-secondary">
+        Are you sure you want to delete <strong class="text-white">@Model.PlantName</strong>?
+        This action cannot be undone.
+    </p>
+
+    <div class="mt-4 d-flex gap-2">
+        <form asp-action="Delete">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash me-2"></i>Delete
+            </button>
+        </form>
+
+        <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+    </div>
+</div>

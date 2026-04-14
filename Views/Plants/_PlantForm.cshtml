@@ -1,0 +1,40 @@
+@model PlantMed.Models.Plant
+<div class="row g-4">
+    <div class="col-md-6">
+        <label asp-for="PlantName" class="form-label text-white"></label>
+        <input asp-for="PlantName" class="form-control glass-input" />
+        <span asp-validation-for="PlantName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="ScientificName" class="form-label text-white"></label>
+        <input asp-for="ScientificName" class="form-control glass-input" />
+        <span asp-validation-for="ScientificName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Family" class="form-label text-white"></label>
+        <input asp-for="Family" class="form-control glass-input" />
+    </div>
+    <div class="col-md-6">
+        <label class="form-label text-white">Plant Image</label>
+        <input type="file" name="imageFile" class="form-control glass-input" accept="image/*" />
+        @if (Model != null && !string.IsNullOrWhiteSpace(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath" class="plant-thumb mt-3" alt="Plant image" />
+        }
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label text-white"></label>
+        <textarea asp-for="Description" class="form-control glass-input" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="MedicinalUses" class="form-label text-white"></label>
+        <textarea asp-for="MedicinalUses" class="form-control glass-input" rows="4"></textarea>
+        <span asp-validation-for="MedicinalUses" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6"><label asp-for="PreparationMethod" class="form-label text-white"></label><textarea asp-for="PreparationMethod" class="form-control glass-input" rows="3"></textarea></div>
+    <div class="col-md-6"><label asp-for="CultivationTips" class="form-label text-white"></label><textarea asp-for="CultivationTips" class="form-control glass-input" rows="3"></textarea></div>
+    <div class="col-md-6"><label asp-for="HarvestingGuide" class="form-label text-white"></label><textarea asp-for="HarvestingGuide" class="form-control glass-input" rows="3"></textarea></div>
+    <div class="col-md-6"><label asp-for="EthicalSourcingInfo" class="form-label text-white"></label><textarea asp-for="EthicalSourcingInfo" class="form-control glass-input" rows="3"></textarea></div>
+    <div class="col-12 form-check mt-3 ms-2"><input asp-for="IsPublished" class="form-check-input" /><label asp-for="IsPublished" class="form-check-label text-white"></label></div>
+</div>

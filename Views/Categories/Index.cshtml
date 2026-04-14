@@ -1,0 +1,204 @@
+@model IEnumerable<PlantMed.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<style>
+    .categories-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .categories-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .categories-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .categories-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .btn-plant-details {
+        min-width: 130px;
+        height: 44px;
+        background: #24c67a;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-plant-details:hover {
+            background: #1fb86f;
+            color: #fff;
+        }
+
+    .category-row {
+        display: grid;
+        grid-template-columns: 1.4fr .6fr .95fr;
+        gap: 18px;
+        align-items: center;
+        background: rgba(58, 90, 140, 0.24);
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 18px;
+        padding: 18px 16px;
+        margin-bottom: 12px;
+    }
+
+    .category-head {
+        display: grid;
+        grid-template-columns: 1.4fr .6fr .95fr;
+        gap: 18px;
+        padding: 0 16px 12px;
+        color: #6fb6ff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .category-name,
+    .category-count {
+        color: #f4f7fb;
+        font-size: 1.05rem;
+    }
+
+    .category-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    .btn-plant-edit {
+        min-width: 64px;
+        height: 40px;
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-plant-edit:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            border-color: rgba(255,255,255,0.38);
+        }
+
+    .btn-plant-delete {
+        min-width: 78px;
+        height: 40px;
+        background: transparent;
+        color: #ff6b7d;
+        border: 1px solid rgba(255, 107, 125, 0.45);
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-plant-delete:hover {
+            background: rgba(255, 107, 125, 0.08);
+            color: #ff8090;
+            border-color: rgba(255, 107, 125, 0.7);
+        }
+
+    .category-empty {
+        background: rgba(58, 90, 140, 0.24);
+        border-radius: 18px;
+        padding: 24px 20px;
+        color: #dbe7ff;
+    }
+
+    @@media (max-width: 991.98px) {
+        .categories-title {
+            font-size: 2.3rem;
+        }
+
+        .category-head {
+            display: none;
+        }
+
+        .category-row {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+            .category-row > div::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.78rem;
+                color: #6fb6ff;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 4px;
+                font-weight: 700;
+            }
+
+        .category-actions {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="categories-wrap">
+    <div class="categories-card">
+        <div class="categories-head">
+            <h1 class="categories-title">Categories</h1>
+            <a asp-action="Create" class="btn-plant-details">Add Category</a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="category-head">
+                <div>Name</div>
+                <div>Plants</div>
+                <div>Actions</div>
+            </div>
+
+            @foreach (var item in Model)
+            {
+                <div class="category-row">
+                    <div class="category-name" data-label="Name">@item.Name</div>
+                    <div class="category-count" data-label="Plants">@item.PlantCategories.Count</div>
+                    <div class="category-actions" data-label="Actions">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn-plant-edit">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn-plant-delete">Delete</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="category-empty">No categories found.</div>
+        }
+    </div>
+</div>

@@ -1,0 +1,11 @@
+@model PlantMed.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="glass-panel p-4">
+    <h2>An error occurred.</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+</div>

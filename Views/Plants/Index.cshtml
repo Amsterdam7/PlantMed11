@@ -1,0 +1,220 @@
+﻿@model IEnumerable<PlantMed.Models.Plant>
+
+@{
+    ViewData["Title"] = "Plants";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    string? search = ViewBag.Search as string;
+    string? sort = ViewBag.Sort as string;
+}
+
+<style>
+    /* ── Search bar input fix ── */
+    .glass-input {
+        color: #eaf4ff !important;
+        height: 48px !important;
+    }
+
+        .glass-input::placeholder {
+            color: rgba(234, 244, 255, 0.5) !important;
+            opacity: 1 !important;
+        }
+
+    .form-select.glass-input {
+        height: 48px !important;
+    }
+
+    /* ── Plant card action buttons — Image 2 ghost style ── */
+    .btn-plant-view {
+        background: #1fbe8f !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-plant-view:hover {
+            background: #18a87d !important;
+            color: #fff !important;
+            transform: translateY(-1px) !important;
+        }
+
+    .btn-plant-edit {
+        background: transparent !important;
+        color: #eaf4ff !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-plant-edit:hover {
+            background: rgba(255, 255, 255, 0.07) !important;
+            border-color: rgba(255, 255, 255, 0.45) !important;
+            color: #fff !important;
+            transform: translateY(-1px) !important;
+        }
+
+    .btn-plant-delete {
+        background: transparent !important;
+        color: #f87171 !important;
+        border: 1px solid rgba(248, 113, 113, 0.4) !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-plant-delete:hover {
+            background: rgba(248, 113, 113, 0.1) !important;
+            border-color: #f87171 !important;
+            color: #fca5a5 !important;
+            transform: translateY(-1px) !important;
+        }
+
+    /* ── Search input visibility ── */
+    .glass-input,
+    .glass-input.form-control,
+    .glass-input.form-select {
+        color: #eaf4ff !important;
+        height: 48px !important;
+    }
+
+        .glass-input::placeholder {
+            color: rgba(234, 244, 255, 0.55) !important;
+            opacity: 1 !important;
+        }
+        /* Fix select dropdown text too */
+        .glass-input option {
+            background: #0d1b2a;
+            color: #eaf4ff;
+        }</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h2 class="text-white mb-1">Plant Records</h2>
+        <p class="text-secondary mb-0">Browse medicinal plant records.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-success">Add Plant</a>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="search" value="@search" class="form-control glass-input" placeholder="Search plant name, scientific name, family..." />
+    </div>
+    <div class="col-md-3">
+        <select name="sort" class="form-select glass-input">
+            <option value="">Sort by Name (A-Z)</option>
+            <option value="name_desc" selected="@(sort == "name_desc")">Name (Z-A)</option>
+            <option value="family" selected="@(sort == "family")">Family (A-Z)</option>
+            <option value="family_desc" selected="@(sort == "family_desc")">Family (Z-A)</option>
+        </select>
+    </div>
+    <div class="col-md-4 d-flex gap-2 align-items-center">
+        <button type="submit" class="btn btn-success" style="height:48px; padding: 0 24px;">Search</button>
+        <a asp-action="Index" class="btn btn-outline-light" style="height:48px; padding: 0 24px; display:inline-flex; align-items:center;">Reset</a>
+    </div>
+</form>
+
+<div class="row g-4">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-panel p-3 h-100">
+                    @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" class="img-fluid rounded mb-3" alt="@item.PlantName"
+                             style="height:220px; width:100%; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center rounded mb-3 bg-dark bg-opacity-25 text-white"
+                             style="height:220px;">
+                            No Image
+                        </div>
+                    }
+
+                <h4 class="text-white mb-1">@item.PlantName</h4>
+                <p class="text-secondary mb-1"><strong>Scientific:</strong> @item.ScientificName</p>
+                <p class="text-secondary mb-2"><strong>Family:</strong> @item.Family</p>
+
+                <p class="text-light small">
+                    @(string.IsNullOrWhiteSpace(item.Description)
+                                    ? "No description available."
+                                    : item.Description.Length > 100
+                                    ? item.Description.Substring(0, 100) + "..."
+                                    : item.Description)
+            </p>
+
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-plant-view btn-sm">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-plant-edit btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-plant-delete btn-sm">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="glass-panel p-4 text-center">
+                <h5 class="text-white mb-2">No records found</h5>
+                <p class="text-secondary mb-0">Try a different search keyword.</p>
+            </div>
+        </div>
+    }
+</div>
+
+@if (totalPages > 1)
+{
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(currentPage - 1)"
+                   asp-route-search="@search"
+                   asp-route-sort="@sort">
+                    Previous
+                </a>
+            </li>
+
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-search="@search"
+                       asp-route-sort="@sort">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(currentPage + 1)"
+                   asp-route-search="@search"
+                   asp-route-sort="@sort">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}

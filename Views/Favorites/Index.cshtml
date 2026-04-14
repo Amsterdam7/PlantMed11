@@ -1,0 +1,224 @@
+@model IEnumerable<PlantMed.Models.Favorite>
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<style>
+    .favorites-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .favorites-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .favorites-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+    }
+
+    .favorites-subtitle {
+        color: rgba(219, 231, 255, 0.72);
+        font-size: 1rem;
+        margin-bottom: 28px;
+    }
+
+    .favorite-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .favorite-item {
+        background: rgba(58, 90, 140, 0.18);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .favorite-item:hover {
+        transform: translateY(-4px);
+        border-color: rgba(36, 198, 122, 0.28);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.30);
+    }
+
+    .favorite-image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        display: block;
+        background: rgba(255,255,255,0.04);
+    }
+
+    .favorite-placeholder {
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.04);
+        color: rgba(219, 231, 255, 0.5);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .favorite-body {
+        padding: 18px 18px 20px;
+    }
+
+    .favorite-name {
+        color: #f4f7fb;
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 8px;
+    }
+
+    .favorite-meta {
+        color: #9db6d9;
+        font-size: 1rem;
+        margin-bottom: 6px;
+    }
+
+    .favorite-meta strong {
+        color: #dfeaff;
+    }
+
+    .favorite-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .btn-plant-details {
+        min-width: 86px;
+        height: 42px;
+        background: #24c67a;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-plant-details:hover {
+        background: #1fb86f;
+        color: #fff;
+    }
+
+    .btn-plant-delete {
+        min-width: 118px;
+        height: 42px;
+        background: transparent;
+        color: #ff6b7d;
+        border: 1px solid rgba(255, 107, 125, 0.45);
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-plant-delete:hover {
+        background: rgba(255, 107, 125, 0.08);
+        color: #ff8090;
+        border-color: rgba(255, 107, 125, 0.70);
+    }
+
+    .favorites-empty {
+        background: rgba(58, 90, 140, 0.24);
+        border-radius: 20px;
+        padding: 26px 22px;
+        color: #dbe7ff;
+        font-size: 1.05rem;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .favorite-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 767.98px) {
+        .favorites-title {
+            font-size: 2.3rem;
+        }
+
+        .favorite-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="favorites-wrap">
+    <div class="favorites-card">
+        <h1 class="favorites-title">My Favorite Plants</h1>
+        <p class="favorites-subtitle">Your saved medicinal plants, ready to revisit anytime.</p>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="favorite-grid">
+                @foreach (var item in Model)
+                {
+                    <div class="favorite-item">
+                        @if (!string.IsNullOrWhiteSpace(item.Plant?.ImagePath))
+                        {
+                            <img src="@item.Plant.ImagePath" alt="@item.Plant.PlantName" class="favorite-image" />
+                        }
+                        else
+                        {
+                            <div class="favorite-placeholder">No image available</div>
+                        }
+
+                        <div class="favorite-body">
+                            <div class="favorite-name">@item.Plant?.PlantName</div>
+                            <div class="favorite-meta">
+                                <strong>Scientific:</strong> @item.Plant?.ScientificName
+                            </div>
+                            <div class="favorite-meta">
+                                <strong>Family:</strong> @item.Plant?.Family
+                            </div>
+
+                            <div class="favorite-actions">
+                                <a asp-controller="Plants"
+                                   asp-action="Details"
+                                   asp-route-id="@item.PlantId"
+                                   class="btn-plant-details">
+                                    Details
+                                </a>
+
+                                <form asp-action="Toggle" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="plantId" value="@item.PlantId" />
+                                    <button type="submit" class="btn-plant-delete">
+                                        Remove
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="favorites-empty">
+                You have no favorite plants yet.
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,162 @@
+﻿@using PlantMed.Models
+@{
+    ViewData["Title"] = "Home";
+    var featuredPlants = ViewBag.FeaturedPlants as List<Plant> ?? new();
+    var latestArticles = ViewBag.LatestArticles as List<Article> ?? new();
+}
+
+<style>
+    /* ── Section titles ── */
+    .section-title {
+        color: #eaf4ff !important;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    /* ── Featured Plants card text ── */
+    .futuristic-card .card-title {
+        color: #eaf4ff !important;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .futuristic-card .card-body p {
+        color: #aec1d6 !important;
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .futuristic-card .fst-italic {
+        color: #7cf3d0 !important;
+        font-size: 0.82rem;
+    }
+
+    /* ── Article badge ── */
+    .badge-type {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+        background: rgba(31, 190, 143, 0.15);
+        color: #8af6d9;
+        border: 1px solid rgba(31, 190, 143, 0.3);
+    }
+
+    /* ── Article author ── */
+    .article-author {
+        color: #aec1d6 !important;
+        font-size: 0.84rem;
+        margin-bottom: 12px;
+    }
+
+    /* ── Plant / Article card buttons ── */
+    .btn-card-view {
+        background: #1fbe8f !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-card-view:hover {
+            background: #18a87d !important;
+            transform: translateY(-1px) !important;
+        }
+
+    .btn-card-read {
+        background: transparent !important;
+        color: #1fbe8f !important;
+        border: 1px solid rgba(31, 190, 143, 0.45) !important;
+        border-radius: 10px !important;
+        font-size: 0.84rem !important;
+        font-weight: 600 !important;
+        padding: 5px 18px !important;
+        box-shadow: none !important;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+    }
+
+        .btn-card-read:hover {
+            background: rgba(31, 190, 143, 0.1) !important;
+            border-color: #1fbe8f !important;
+            color: #8af6d9 !important;
+            transform: translateY(-1px) !important;
+        }
+</style>
+
+<!-- ── Hero ── -->
+<section class="hero-panel glass-panel mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="hero-badge">Medicinal Plant Learning Platform</span>
+            <h1 class="hero-title">Explore the power of medicinal plants with a futuristic knowledge hub.</h1>
+            <p class="hero-text">Search plants, read scientific and traditional uses, discover ethical harvesting practices, and stay updated with phytotherapy news.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="Plants" asp-action="Index" class="btn btn-success btn-lg">Explore Plants</a>
+                <a asp-controller="Articles" asp-action="Index" class="btn btn-outline-light btn-lg">Read Articles</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-orb"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Featured Plants ── -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title">Featured Plants</h2>
+        <a asp-controller="Plants" asp-action="Index" class="btn btn-outline-light btn-sm">View All</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var plant in featuredPlants)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card futuristic-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@plant.PlantName</h5>
+                        <p class="fst-italic mb-2">@plant.ScientificName</p>
+                        <p>
+                            @(plant.Description?.Length > 100
+                                                    ? plant.Description.Substring(0, 100) + "..."
+                                                    : plant.Description)
+                    </p>
+                    <a asp-controller="Plants" asp-action="Details" asp-route-id="@plant.Id"
+                       class="btn btn-card-view btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+                }
+    </div>
+</section>
+
+<!-- ── Latest Articles ── -->
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title">Latest Articles</h2>
+        <a asp-controller="Articles" asp-action="Index" class="btn btn-outline-light btn-sm">View All</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var article in latestArticles)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card futuristic-card h-100">
+                    <div class="card-body">
+                        <span class="badge-type">@article.ArticleType</span>
+                        <h5 class="card-title">@article.Title</h5>
+                        <p class="article-author">@article.Author</p>
+                        <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id"
+                           class="btn btn-card-read btn-sm">Read More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

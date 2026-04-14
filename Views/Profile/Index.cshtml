@@ -1,0 +1,31 @@
+@model PlantMed.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Profile";
+}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="glass-panel p-4 text-center">
+            @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+            {
+                <img src="@Model.ProfileImagePath" class="profile-photo mb-3" alt="Profile" />
+            }
+            else
+            {
+                <div class="profile-placeholder mb-3"><i class="fa-solid fa-user"></i></div>
+            }
+            <h4>@Model.FullName</h4>
+            <p class="text-secondary">@Model.Email</p>
+            <span class="badge bg-success">@Model.Role</span>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="glass-panel p-4">
+            <h3>Account Details</h3>
+            <p><strong>Created:</strong> @Model.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt")</p>
+            <div class="d-flex gap-2 flex-wrap mt-3">
+                <a asp-action="Edit" class="btn btn-success">Edit Profile</a>
+                <a asp-action="ChangePassword" class="btn btn-outline-light">Change Password</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+@model PlantMed.Models.Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<style>
+    .category-form-wrap {
+        padding: 8px 0 4px 0;
+    }
+
+    .category-form-card {
+        background: linear-gradient(180deg, rgba(8, 20, 40, 0.92), rgba(5, 14, 28, 0.96));
+        border: 1px solid rgba(58, 123, 213, 0.18);
+        border-radius: 28px;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .category-form-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #f4f7fb;
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+    }
+
+    .glass-label {
+        color: #6fb6ff;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+    }
+
+    .glass-input {
+        height: 56px;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.10);
+        background: rgba(255,255,255,0.06) !important;
+        color: #f4f7fb !important;
+        box-shadow: none !important;
+    }
+
+        .glass-input:focus {
+            border-color: rgba(37, 211, 102, 0.45);
+            box-shadow: 0 0 0 0.2rem rgba(37, 211, 102, 0.10) !important;
+            background: rgba(255,255,255,0.08) !important;
+            color: #fff !important;
+        }
+
+    .text-danger,
+    .field-validation-error {
+        color: #ff8b9a !important;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .btn-plant-details {
+        min-width: 90px;
+        height: 42px;
+        background: #24c67a;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+    }
+
+    .btn-plant-edit {
+        min-width: 90px;
+        height: 42px;
+        background: transparent;
+        color: #dbe7ff;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 12px;
+        padding: 0 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<div class="category-form-wrap">
+    <div class="category-form-card">
+        <h1 class="category-form-title">Create Category</h1>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label glass-label"></label>
+                <input asp-for="Name" class="form-control glass-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-plant-details" type="submit">Save</button>
+                <a asp-action="Index" class="btn-plant-edit">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

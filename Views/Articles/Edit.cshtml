@@ -1,0 +1,74 @@
+@model PlantMed.Models.Article
+@{
+    ViewData["Title"] = "Edit Article";
+}
+
+<h2>Edit Article</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArticleType" class="form-label"></label>
+        <input asp-for="ArticleType" class="form-control" />
+        <span asp-validation-for="ArticleType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PublishedAt" class="form-label"></label>
+        <input asp-for="PublishedAt" type="datetime-local" class="form-control" />
+        <span asp-validation-for="PublishedAt" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Content" class="form-label"></label>
+        <textarea asp-for="Content" class="form-control" rows="8"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsPublished" class="form-check-input" />
+        <label asp-for="IsPublished" class="form-check-label"></label>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <div class="mb-3">
+            <label class="form-label d-block">Current Image</label>
+            <img src="@Model.ImagePath" alt="Article Image" class="img-thumbnail" style="max-height: 220px;" />
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Replace Article Image</label>
+        <input name="imageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+        <div class="form-text">
+            Allowed: .jpg, .jpeg, .png, .webp, .gif. Maximum size: 5MB.
+        </div>
+        <span asp-validation-for="ImagePath" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
